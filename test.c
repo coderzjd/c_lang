@@ -1,8 +1,9 @@
 #include <stdio.h>
-void main()
+
+void main(void)
 {
-    char arr[8];
-    // 最多读取7个字符，最后一个位置放'\0'
-    scanf("%7s", arr);
-    printf("%s###\n", arr);
+   int a = 1;
+   int b = 2;
+   int c = a + b;
+   printf("%d\n",c);
 }
