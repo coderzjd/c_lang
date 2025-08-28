@@ -1,29 +1,27 @@
 #include <stdio.h>
-
 void main(void)
 {
-    // struct 结构占用的存储空间，不是各个属性存储空间的总和，而是最大内存占用属性的存储空间的倍数，其他属性会添加空位与之对齐。这样可以提高读写效率。
-    struct foo
-    {
-        int a;
-        char *b;
-        char c;
-    };
-    // 上面示例中，struct foo有三个属性，在64位计算机上占用的存储空间分别是：int a占4个字节，指针char* b占8个字节，char c占1个字节。
-    // 它们加起来，一共是13个字节（4 + 8 + 1）。
-    // 但是实际上，struct foo会占用24个字节，原因是它最大的内存占用属性是char* b的8个字节，导致其他属性的存储空间也是8个字节，这样才可以对齐，
-    // 导致整个struct foo就是24个字节（8 * 3）
-    printf("%ld\n", sizeof(struct foo)); // 24
+    // 相当于TS的type alias
+    // typedef命令用来为某个类型起别名。
+    typedef int *intptr;
+    int a = 10;
+    intptr x = &a;
+    // typedef为类型起别名的好处，主要有下面几点。
+    // 1、更好的代码可读性
+    // 2、为 struct、union、enum 等命令定义的复杂数据结构创建别名，从而便于引用
+    // 3、typedef 方便以后为变量改类型
+    // 4、简化类型声明
+    char (*(*x(void))[5])(void);
+    // 等价于
+    typedef char (*Func)(void);
+    Func(*x(void))[5];
+    // 可以改写为
+    // typedef char (*Func)(void);
+    // typedef Func Arr[5];
+    // Arr* x(void);
+    // 上面代码就比较容易解读了。
 
-    struct bar
-    {
-        char c;
-        int a;
-        char *b;
-    };
-    // 定义 Struct 结构体时，可以采用存储空间递增的顺序，定义每个属性，这样就能节省一些空间
-    printf("%ld\n", sizeof(struct bar)); // 16
-
-    // 结构体的最终大小必须是其“最大成员对齐值”的整数倍
-    // 编译器插填充字节，只为保证“每个成员都能落在自己的对齐边界”上
+    // x是一个函数，返回一个指向 Arr 类型的指针。
+    // Arr是一个数组，有5个成员，每个成员是Func类型。
+    // Func是一个函数指针，指向一个无参数、返回字符值的函数。
 }
