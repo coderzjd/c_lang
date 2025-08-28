@@ -20,3 +20,9 @@ ep3:
 # 它的好处是当某条命令失败时，后续命令不会继续执行
 ep4:
 	pwd && cd .. && pwd
+	
+# 两条make指令都执行: make a b
+a:
+	@echo a
+b:
+	@echo b
