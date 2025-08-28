@@ -1,1 +1,1 @@
-[教程](https://wangdoc.com/clang/syntax#printf)
+[教程](https://wangdoc.com/clang/syntax)
