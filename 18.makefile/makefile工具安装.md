@@ -8,5 +8,3 @@
 | `libc6-dev` | C 标准库的开发头文件和静态库               |
 | `dpkg-dev`  | Debian 打包工具（处理 `.deb` 包的底层工具） |
 
-### makefile教程
-(makefile教程)[https://liaoxuefeng.com/books/makefile/introduction/index.html]
