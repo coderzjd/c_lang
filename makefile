@@ -1,0 +1,2 @@
+run:
+	@gcc ./test.c && ./a.out && rm ./a.out
